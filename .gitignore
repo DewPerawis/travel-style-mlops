@@ -1,0 +1,32 @@
+# Python / environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv-*/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Local secrets & cloud config
+.env
+.env.*
+!.env.example
+cloud.env
+!cloud.env.example
+*.pem
+*.key
+service_account*.json
+
+# Local experiment tracking / temporary artifacts
+mlruns/
+.dvc/tmp/
+.dvc/cache/
+.ipynb_checkpoints/
+tmp/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

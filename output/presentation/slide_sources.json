@@ -1,0 +1,122 @@
+{
+  "template": "example.pptx",
+  "template_sha256": "76dd6c46ddc5d17829d790f1c219338079a0b35f451ce0b70acd458719f21946",
+  "slide_count": 15,
+  "presentation_seconds": 480,
+  "qa_seconds": 300,
+  "ci_source_commit": "9fea51ae4e81251ac358a2c62139df591688275d",
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Travel Style Segmentation & Drift Monitoring",
+      "duration_seconds": 15,
+      "source": "README.md; example.pptx, slide 1",
+      "notes": "15 seconds. Introduce our team and the travel profile service. We focus on the working MLOps system."
+    },
+    {
+      "slide": 2,
+      "title": "ONE PROFILE, A SIMPLE TRAVEL SEGMENT",
+      "duration_seconds": 45,
+      "source": "docs/MODEL_CARD.md; reports/bundle-manifest.json; UCI [1]",
+      "notes": "A travel platform can group users by their rating profiles. We take 24 category ratings and return a segment, distance, uncertainty flag, and model version. Names are provisional; we have not tested recommendation quality with users."
+    },
+    {
+      "slide": 3,
+      "title": "FROM VERSIONED DATA TO A MONITORED API",
+      "duration_seconds": 40,
+      "source": "README.md; docs/reference/course/project/project-brief.md [2]",
+      "notes": "Follow the arrows from versioned data to the live endpoint. Azure ML trains and registers the model. Actions checks the code and deploys an immutable ACR image. Monitor records requests and checks the semantic canary. Cloud-specific code stays in cloudlayer."
+    },
+    {
+      "slide": 4,
+      "title": "ONE VERSIONED DATASET, ONE REPEATABLE PIPELINE",
+      "duration_seconds": 25,
+      "source": "reports/data-audit.json; prepared-data.json; selection.json; UCI [1]",
+      "notes": "UCI Travel Review Ratings is licensed CC BY 4.0. We quarantined two malformed rows, removed user IDs from features, and kept duplicates in one split. We kept zeros as supplied and fit preprocessing only on training data. The fresh DVC pull passed."
+    },
+    {
+      "slide": 5,
+      "title": "THE SAME BUNDLE REACHES THE API",
+      "duration_seconds": 25,
+      "source": "reports/finish-training-registry.json; bundle-manifest.json; ci-deploy-result.json",
+      "notes": "The managed training job completed and the registered model is travel-style version 1. Azure checks a fresh fit against the selected model before exporting the canonical bundle. Startup checks the bundle hash and golden predictions. K-Means test silhouette is 0.1445; model quality is not the main capstone focus."
+    },
+    {
+      "slide": 6,
+      "title": "LIVE DEMO: VALID AND UNEXPECTED INPUT",
+      "duration_seconds": 90,
+      "source": "output/presentation/evidence/api-demo.json; service/schemas.py",
+      "notes": "Live demo: open Notebook 22 and run the small smoke check in PRESENTATION.md. Show one valid prediction, an incomplete profile returning 422, and a batch of 100. A valid uncertain profile returns 200 with a null segment. The example shown here is a saved real HTTP response, not a live screenshot."
+    },
+    {
+      "slide": 7,
+      "title": "FAILED TESTS BLOCK DEPLOYMENT",
+      "duration_seconds": 35,
+      "source": "reports/ci-runs.json; reports/ci-deploy-result.json; .github/workflows/ci.yml",
+      "notes": "Both saved runs use commit 9fea51a. In the normal run, tests and deployment passed. In the deliberate failure run, tests failed and deployment was skipped. Click the run links to show the actual jobs. These runs do not verify later local code changes."
+    },
+    {
+      "slide": 8,
+      "title": "THE API WORKS; CLOUD LATENCY MISSES OUR TARGET",
+      "duration_seconds": 25,
+      "source": "reports/serving-recheck/local-load.json; azure-load.json; pooled-load.json; finish-cold.json",
+      "notes": "Warm tests used 200 requests, concurrency 10, batch size 1, and excluded warm-up requests. All had zero errors. The pooled-client test used parallel warm-up and connection reuse, so it is a separate measurement, not proof of a server speedup. Azure timing includes the WSL network path. Cold start is one readiness request after verified zero replicas, not a percentile."
+    },
+    {
+      "slide": 9,
+      "title": "MONITOR REQUESTS AND CHECK PREDICTION MEANING",
+      "duration_seconds": 25,
+      "source": "reports/azure-telemetry.json; finish-monitor.json; finish-alert.json",
+      "notes": "This chart uses actual saved Log Analytics bins, not an Azure Portal screenshot. The dashboard is MLOP Travel Style. Logs contain derived counts, status, latency, and model version rather than full profiles. Logged p95 is application timing and must not be compared directly with client HTTPS p95. An actual semantic alert fired and later resolved; email notification is not configured."
+    },
+    {
+      "slide": 10,
+      "title": "A WRONG SEGMENT MAPPING TRIGGERED DETECTION AND RECOVERY",
+      "duration_seconds": 45,
+      "source": "reports/finish-failure.json; finish-alert.json; tests/test_api.py",
+      "notes": "This is saved failure evidence from a separate staging app. We changed the segment mapping; the canary returned 503. The first recovery attempt failed, so the total detection-to-confirmed-recovery time was about seven minutes sixteen seconds. We restored configuration, stopped and started staging, and checked the semantic canary twice. The actual alert is separate evidence. The failure was added to regression checks."
+    },
+    {
+      "slide": 11,
+      "title": "A CONTROLLED SHIFT IS DETECTED OFFLINE",
+      "duration_seconds": 20,
+      "source": "reports/input-drift.json; monitoring/drift.py",
+      "notes": "We used a maximum feature-wise KS statistic. The reference has 1,908 rows and the recent sample has 200. One hundred calibration rounds set the threshold. Adding 1.5 to the first four features, clipped to 0-5, caused the alert condition. This is an offline controlled test, not observed temporal drift or evidence of concept drift."
+    },
+    {
+      "slide": 12,
+      "title": "COST PER 1,000 PREDICTIONS: THE ESTIMATE AND ITS LIMITS",
+      "duration_seconds": 30,
+      "source": "reports/azure-cost-plan.json; cost-per-1000.json; docs/COST_REPORT.md",
+      "notes": "The short-demo plan totals 88.89 THB, including a 60 THB reserve. At 10,000 planned predictions, that is 8.89 THB per 1,000 before credits. The reported Azure cost is 0.00120350 USD for 841 observed valid profiles in the same query window. Billing and logs may lag. This is provisional, not the final invoice or proof of the budget cap."
+    },
+    {
+      "slide": 13,
+      "title": "WHAT ANOTHER WEEK WOULD IMPROVE",
+      "duration_seconds": 45,
+      "source": "reports/finish-delivery.json; docs/DELIVERY_STATUS.md; docs/FINAL_STEPS.md",
+      "notes": "Our first priorities are the unmet latency target and complete cost reconciliation. Separate network time from application time before changing replicas or spending more. Recheck billing and usage after cleanup when the data has settled. Add live feature windows only when current data is available. Review segment labels and improve the dashboard. Save evidence and remove resources after the demo."
+    },
+    {
+      "slide": 14,
+      "title": "REFERENCES",
+      "duration_seconds": 5,
+      "source": "UCI dataset page; course brief; project reports and CI runs",
+      "notes": "The dataset citation and course brief support the scope. Our measurements and operational claims come from the listed project reports. GitHub evidence requires repository access."
+    },
+    {
+      "slide": 15,
+      "title": "Thank you",
+      "duration_seconds": 10,
+      "source": "example.pptx, slide 15",
+      "notes": "10 seconds. Thank the audience. Open the API and evidence reports for the five-minute Q&A."
+    }
+  ],
+  "figures": {
+    "data-split.png": "reports/prepared-data.json",
+    "warm-latency.png": "reports/serving-recheck/local-load.json; reports/azure-load.json; reports/pooled-load.json",
+    "monitor-logs.png": "reports/azure-telemetry.json",
+    "controlled-drift.png": "reports/input-drift.json",
+    "planned-cost.png": "reports/azure-cost-plan.json"
+  }
+}

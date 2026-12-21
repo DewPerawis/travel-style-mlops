@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "transport": "real HTTP",
+  "url": "https://travel-style-492ea24d.icymushroom-08e3ded0.centralindia.azurecontainerapps.io",
+  "status_codes": [
+    200,
+    200,
+    200,
+    422,
+    200
+  ],
+  "model_version": "abfd88e893ca",
+  "golden_predictions_match": true,
+  "batch_100_passed": true,
+  "image_uri": "acrmloppj492ea24d.azurecr.io/travel-style@sha256:f124df59007a2ffe9c9c9320e2a40c28b269754390d95a3bcb4f073681cb6c6e",
+  "git_sha": "9fea51ae4e81251ac358a2c62139df591688275d",
+  "github_run": "https://github.com/DewPerawis/MLOP-PJ/actions/runs/38173375457",
+  "checked_at": "2026-10-11T20:48:01.086548+00:00",
+  "live_image_verified": true,
+  "live_canary_passed": true
+}

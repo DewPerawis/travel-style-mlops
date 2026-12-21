@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-10-11T19:29:14.411267+00:00",
+  "phase": "training-registry",
+  "errors": [],
+  "job_name": "train-20261011-164656",
+  "status": "Completed",
+  "registry_ready": true,
+  "registered_name": "travel-style",
+  "registered_version": "1",
+  "fresh_fit_equivalent": true,
+  "registration_reused": true
+}

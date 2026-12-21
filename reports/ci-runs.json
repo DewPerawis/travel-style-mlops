@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-10-11T20:48:01.086597+00:00",
+  "runs": [
+    {
+      "id": 38173375457,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "9fea51ae4e81251ac358a2c62139df591688275d",
+      "html_url": "https://github.com/DewPerawis/MLOP-PJ/actions/runs/38173375457",
+      "jobs": [
+        {
+          "name": "tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 38173380800,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "9fea51ae4e81251ac358a2c62139df591688275d",
+      "html_url": "https://github.com/DewPerawis/MLOP-PJ/actions/runs/38173380800",
+      "jobs": [
+        {
+          "name": "tests",
+          "conclusion": "failure"
+        },
+        {
+          "name": "deploy",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ],
+  "intentional_test_failure_verified": true,
+  "same_commit_verified": true
+}

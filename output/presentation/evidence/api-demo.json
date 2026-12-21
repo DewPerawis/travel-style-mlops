@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "transport": "real HTTP",
+  "url": "https://travel-style-492ea24d.icymushroom-08e3ded0.centralindia.azurecontainerapps.io",
+  "status_codes": [
+    200,
+    200,
+    200,
+    422,
+    200
+  ],
+  "model_version": "abfd88e893ca",
+  "golden_predictions_match": true,
+  "batch_100_passed": true,
+  "checked_at": "2026-10-11T20:49:03.464595+00:00",
+  "sample_status": 200,
+  "sample_response": {
+    "request_id": "d2384d3a-93aa-467a-8936-566b7818f5a9",
+    "model_version": "abfd88e893ca",
+    "mapping_status": "provisional; review the cluster profiles",
+    "predictions": [
+      {
+        "cluster_id": 0,
+        "segment": "Segment 1",
+        "distance": 4.143480490277737,
+        "uncertain": false,
+        "model_version": "abfd88e893ca",
+        "status": "ok"
+      }
+    ]
+  },
+  "canary_status": 200,
+  "canary_response": {
+    "passed": true,
+    "model_version": "abfd88e893ca"
+  }
+}
