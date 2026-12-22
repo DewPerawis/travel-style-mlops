@@ -1,2 +1,8 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Preserve exact byte hashes across Windows, macOS, Linux, and Docker
+* text=auto eol=lf
+data/raw/*.csv -text
+*.joblib binary
+*.png binary
+*.pptx binary
+*.docx binary
+*.pdf binary
