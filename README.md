@@ -16,7 +16,7 @@ An end-to-end MLOps service that segments travel preference profiles from 24 num
 
 - **Author:** **Perawis Buranasing (Dew)** — Faculty of ICT, Mahidol University
 - **End-to-End Implementation:** Implemented the complete MLOps workflow end-to-end across data preparation & DVC versioning, preprocessing & K-Means vs. Gaussian Mixture Model (GMM) comparison, MLflow tracking & model bundling, FastAPI inference & runtime artifact verification, Docker packaging, GitHub Actions CI/CD gates, Azure Container Apps deployment, monitoring/alerting, and deliberate semantic-failure recovery testing.
-- **Academic Context:** Originally developed for *ITCS355 — Machine Learning Operation and Deployment* at Mahidol University (with project teammates Supitsara Tanasarnsukstid and Atichat Kangsamut). The original untouched course submission archive remains at [ITCS355-Final-PJ-6688012-6688121-6688193](https://github.com/DewPerawis/ITCS355-Final-PJ-6688012-6688121-6688193).
+- **Academic Context:** Originally developed for *ITCS355 — Machine Learning Operation and Deployment* at the Faculty of ICT, Mahidol University (with project teammates Supitsara Tanasarnsukstid and Atichat Kangsamut).
 
 ---
 
@@ -143,10 +143,8 @@ All metrics below come directly from saved evaluation artifacts in [reports/](re
 ## Saved Cloud & CI/CD Evidence
 
 Although live Azure resources have been deleted ([reports/cleanup.json](reports/cleanup.json)), full delivery artifacts are preserved in this repository:
-- **Verified CI/CD Gate Runs (Historical Course Archive):**
-  - [Passing tests + Azure deployment run](https://github.com/DewPerawis/ITCS355-Final-PJ-6688012-6688121-6688193/actions/runs/38173375457)
-  - [Intentional failing test -> deployment blocked](https://github.com/DewPerawis/ITCS355-Final-PJ-6688012-6688121-6688193/actions/runs/38173380800)
-- **Model Card & Presentation:** [One-Page Model Card (PDF)](output/pdf/MODEL_CARD.pdf) · [Model Card (Markdown)](docs/MODEL_CARD.md) · [Final Presentation (PDF)](output/presentation/6688012_6688121_6688193_Presentation.pdf)
+- **Verified CI/CD Gate Evidence:** Both the passing tests + Azure staging deployment run and the intentional failing-test gate run (deployment blocked) are recorded in [reports/finish-ci-evidence.json](reports/finish-ci-evidence.json) and [reports/ci-runs.json](reports/ci-runs.json).
+- **Model Card:** [One-Page Model Card (PDF)](output/pdf/MODEL_CARD.pdf) · [Model Card (Markdown)](docs/MODEL_CARD.md)
 - **Cloud Monitoring, Alert & Recovery Records:** [finish-ci-evidence.json](reports/finish-ci-evidence.json) · [finish-alert.json](reports/finish-alert.json) · [finish-failure.json](reports/finish-failure.json) · [finish-recovery.json](reports/finish-recovery.json) *(Azure Subscription IDs redacted for public portfolio hygiene).*
 
 ---
